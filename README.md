@@ -77,7 +77,7 @@ python dataclean.py examples\nyc_taxi_10m.dc
 
 Clean and rejected CSVs go to `examples\datasets\output`. In Online Retail, 135,080 rows have no CustomerID; CleanQL retains them in the reject file instead of losing them. After the remaining steps, the clean output has 397,924 rows. Online Retail II has 243,007 rows with no customer ID and writes them to its reject file. The warehouse example found no invalid quantity or price values and keeps 450,046 of 600,000 rows with `qty >= 2`.
 
-The 10-million-row taxi run quarantined 236,179 trips with missing passenger counts. It found no invalid decimal values in `fare_amount` or `total_amount`, and filtered out 88,470 trips with non-positive fares. The clean file has 9,675,351 rows. On the development computer, the run took about 52 seconds and the Python process used about 19 MB of resident memory. Runtime varies by computer and storage.
+
 
 ## Run the checks
 
