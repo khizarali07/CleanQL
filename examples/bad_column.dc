@@ -1,0 +1,3 @@
+LOAD "datasets/raw_sales.csv";
+FILTER WHERE price > 10;
+EXPORT TO "output.csv";
