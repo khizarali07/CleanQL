@@ -1,0 +1,8 @@
+# Quarantine rows without customer IDs, then keep positive-quantity lines.
+LOAD "datasets/online_retail.csv";
+REMOVE NULLS IN CustomerID;
+VALIDATE Quantity AS INTEGER;
+VALIDATE UnitPrice AS DECIMAL;
+FILTER WHERE Quantity > 0;
+RENAME CustomerID TO customer_id;
+EXPORT TO "datasets/output/online_retail_clean.csv" REJECTS TO "datasets/output/online_retail_rejected.csv";

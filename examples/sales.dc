@@ -1,0 +1,7 @@
+# Keep customers with an ID and orders worth at least 100.
+LOAD "datasets/raw_sales.csv";
+REMOVE NULLS IN customer_id;
+VALIDATE amount AS DECIMAL;
+FILTER WHERE amount >= 100;
+RENAME customer_id TO client_id;
+EXPORT TO "datasets/output/clean_sales.csv" REJECTS TO "datasets/output/rejected_sales.csv";

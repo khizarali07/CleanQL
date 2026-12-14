@@ -1,0 +1,19 @@
+<program>       ::= <load> { <transform> } <export>
+<transform>     ::= <remove-nulls> | <filter> | <rename> | <validate>
+<load>          ::= "LOAD" <string> ";"
+<remove-nulls>  ::= "REMOVE" "NULLS" "IN" <column> ";"
+<filter>        ::= "FILTER" "WHERE" <column> <operator> <number> ";"
+<rename>        ::= "RENAME" <column> "TO" <column> ";"
+<validate>      ::= "VALIDATE" <column> "AS" <type> ";"
+<type>          ::= "INTEGER" | "DECIMAL"
+<export>        ::= "EXPORT" "TO" <string> [ "REJECTS" "TO" <string> ] ";"
+<operator>      ::= ">" | "<" | ">=" | "<=" | "==" | "!="
+<column>        ::= <identifier> | <string>
+<identifier>    ::= <letter> { <letter> | <digit> | "_" }
+<number>        ::= [ "-" ] ( <digits> [ "." <digits> ] | "." <digits> )
+<string>        ::= '"' { <character> | <escape> } '"'
+<escape>        ::= "\\" ( '"' | "\\" | "n" | "r" | "t" )
+<digits>        ::= <digit> { <digit> }
+<letter>        ::= "A".."Z" | "a".."z" | "_"
+<digit>         ::= "0".."9"
+<character>     ::= any character except '"', "\\", or newline

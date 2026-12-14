@@ -1,0 +1,7 @@
+# Keep valid fares and quarantine missing or malformed values.
+LOAD "datasets/nyc_yellow_taxi_10m.csv";
+REMOVE NULLS IN passenger_count;
+VALIDATE fare_amount AS DECIMAL;
+VALIDATE total_amount AS DECIMAL;
+FILTER WHERE fare_amount > 0;
+EXPORT TO "datasets/output/nyc_yellow_taxi_10m_clean.csv" REJECTS TO "datasets/output/nyc_yellow_taxi_10m_rejected.csv";

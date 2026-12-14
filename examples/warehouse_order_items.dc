@@ -1,0 +1,6 @@
+# Quarantine invalid numeric fields and keep larger order quantities.
+LOAD "datasets/retail_warehouse/order_items.csv";
+VALIDATE qty AS INTEGER;
+VALIDATE price AS DECIMAL;
+FILTER WHERE qty >= 2;
+EXPORT TO "datasets/output/warehouse_order_items_clean.csv" REJECTS TO "datasets/output/warehouse_order_items_rejected.csv";
